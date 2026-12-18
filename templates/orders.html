@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Pesanan - GlowUp Shop{% endblock %}
+{% block content %}
+<h2>{{ 'Semua Pesanan' if session.role == 'ADMIN' else 'Riwayat Pesanan Saya' }}</h2>
+<table>
+<tr><th>#</th><th>Pelanggan</th><th>Produk</th><th>Qty</th><th>Total</th><th>Waktu</th></tr>
+{% for o in orders %}
+<tr><td>{{ o.id }}</td><td>{{ o.username }}</td><td>{{ o.product }}</td><td>{{ o.qty }}</td>
+<td>Rp {{ "{:,}".format(o.total).replace(",", ".") }}</td><td>{{ o.created_at }}</td></tr>
+{% else %}
+<tr><td colspan="6">Belum ada pesanan.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

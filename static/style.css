@@ -1,0 +1,139 @@
+:root {
+  --main: #0891b2;
+  --soft: #ecfeff;
+  --ink: #0f3a44;
+  --line: #b6ecf5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--soft);
+  color: var(--ink);
+}
+nav {
+  background: #fff;
+  border-bottom: 2px solid var(--line);
+  padding: 12px 24px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav .brand {
+  font-weight: 700;
+  color: var(--main);
+  font-size: 1.2rem;
+  margin-right: auto;
+}
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+nav a:hover {
+  color: var(--main);
+}
+.badge {
+  background: var(--main);
+  color: #fff;
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+}
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.stat {
+  text-align: center;
+}
+.stat b {
+  display: block;
+  font-size: 2rem;
+  color: var(--main);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+th {
+  background: var(--main);
+  color: #fff;
+  text-align: left;
+}
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+input,
+select {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+td input {
+  width: 70px;
+  margin: 0;
+}
+button,
+.btn {
+  background: var(--main);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+button.danger {
+  background: #b3261e;
+}
+.flash {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.flash.ok {
+  background: #e4f6e8;
+}
+.flash.error {
+  background: #fde3e3;
+}
+.login {
+  max-width: 360px;
+  margin: 80px auto;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.actions form {
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}

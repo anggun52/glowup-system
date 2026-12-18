@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}403 - Akses Ditolak{% endblock %}
+{% block content %}
+<div class="card"><h2>⛔ ACCESS DENIED (403)</h2>
+<p>Role kamu tidak memiliki izin untuk membuka halaman ini.</p>
+<a class="btn" href="{{ url_for('dashboard') }}">Kembali ke Dashboard</a></div>
+{% endblock %}

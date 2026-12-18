@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Halo, {{ session.username }}! 💖</h2>
+<p>Selamat datang di dashboard GlowUp Shop, toko skincare favoritmu.</p>
+<div class="grid">
+  <div class="card stat"><b>{{ stats.products }}</b>Total produk</div>
+  <div class="card stat"><b>{{ stats.low_stock }}</b>Stok menipis (&lt;10)</div>
+  <div class="card stat"><b>{{ stats.orders }}</b>{% if session.role == 'ADMIN' %}Semua pesanan{% else %}Pesanan saya{% endif %}</div>
+</div>
+{% endblock %}

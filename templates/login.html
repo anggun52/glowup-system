@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Login - GlowUp Shop{% endblock %}
+{% block content %}
+<div class="card login">
+  <h2>✨ GlowUp Shop</h2>
+  <p>Silakan login untuk melanjutkan.</p>
+  <form method="post">
+    <label>Username</label><input name="username" required autofocus>
+    <label>Password</label><input name="password" type="password" required>
+    <button type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h2>{{ 'Ubah' if product else 'Tambah' }} Produk</h2>
+<form method="post">
+  <label>Nama produk</label><input name="name" required value="{{ product.name if product else '' }}">
+  <label>Kategori</label>
+  <select name="category">
+    {% for c in ['Cleanser','Toner','Serum','Moisturizer','Sunscreen','Masker'] %}
+    <option {{ 'selected' if product and product.category == c else '' }}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <label>Harga (Rp)</label><input name="price" type="number" min="0" required value="{{ product.price if product else '' }}">
+  <label>Stok</label><input name="stock" type="number" min="0" required value="{{ product.stock if product else '' }}">
+  <button type="submit">Simpan</button> <a href="{{ url_for('products') }}">Batal</a>
+</form></div>
+{% endblock %}

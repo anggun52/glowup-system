@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Produk - GlowUp Shop{% endblock %}
+{% block content %}
+<h2>Katalog Produk</h2>
+{% if session.role == 'ADMIN' %}<p><a class="btn" href="{{ url_for('product_add') }}">+ Tambah Produk</a></p>{% endif %}
+<table>
+<tr><th>#</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr>
+{% for p in products %}
+<tr>
+  <td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.category }}</td>
+  <td>Rp {{ "{:,}".format(p.price).replace(",", ".") }}</td><td>{{ p.stock }}</td>
+  <td class="actions">
+  {% if session.role == 'ADMIN' %}
+    <a class="btn" href="{{ url_for('product_edit', pid=p.id) }}">Ubah</a>
+    <form method="post" action="{{ url_for('product_delete', pid=p.id) }}" onsubmit="return confirm('Hapus produk ini?')">
+      <button class="danger">Hapus</button></form>
+  {% else %}
+    <form method="post" action="{{ url_for('order_create', pid=p.id) }}">
+      <input type="number" name="qty" value="1" min="1" max="{{ p.stock }}">
+      <button>Pesan</button></form>
+  {% endif %}
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
